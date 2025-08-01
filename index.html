@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fiche de Statistique - Colonies de Vacances</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1; /* Occupe toute la largeur */
+        }
+        .form-group.full-width select {
+            font-size: 1.1em;
+            font-weight: 600;
+            background-color: #e9efff;
+            border-color: #4a86e8;
+        }
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -17,9 +34,25 @@
             <section id="general-info">
                 <h2>1. Informations Générales</h2>
                 <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="nom-centre">Colonie (Entité)</label>
+                        <select id="nom-centre" name="nom-centre" required>
+                            <option value="" disabled selected>-- Choisir une colonie --</option>
+                            <option value="TRÉSOR">TRÉSOR</option>
+                            <option value="LONASE">LONASE</option>
+                            <option value="TOTAL ÉNERGIE">TOTAL ÉNERGIE</option>
+                            <option value="CDS">CDS</option>
+                            <option value="FREE SÉNÉGAL">FREE SÉNÉGAL</option>
+                            <option value="CBAO">CBAO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nom-site">Nom du Site (Lieu)</label>
+                        <input type="text" id="nom-site" name="nom-site" placeholder="Ex: Hôtel, Centre d'accueil..." required>
+                    </div>
                     <div class="form-group">
                         <label for="pays">Pays</label>
-                        <input type="text" id="pays" name="pays" required>
+                        <input type="text" id="pays" name="pays" value="Sénégal" required>
                     </div>
                     <div class="form-group">
                         <label for="region">Région</label>
@@ -33,42 +66,22 @@
                         <label for="type-ce">Type de collectivité éducative</label>
                         <input type="text" id="type-ce" name="type-ce" required>
                     </div>
-                    <div class="form-group full-width">
-                        <label for="nom-centre">Colonie (Entité)</label>
-                        <select id="nom-centre" name="nom-centre" required>
-                            <option value="" disabled selected>Choisir une colonie...</option>
-                            <option value="TRÉSOR">TRÉSOR</option>
-                            <option value="LONASE">LONASE</option>
-                            <option value="TOTAL ÉNERGIE">TOTAL ÉNERGIE</option>
-                            <option value="CDS">CDS</option>
-                            <option value="FREE SÉNÉGAL">FREE SÉNÉGAL</option>
-                            <option value="CBAO">CBAO</option>
-                        </select>
-                    </div>
-                    <div class="form-group full-width">
-                        <label for="nom-site">Nom du Site (Hôtel, Centre d'accueil...)</label>
-                        <input type="text" id="nom-site" name="nom-site" required>
-                    </div>
                     <div class="form-group">
-                        <label for="directeur-ce">Directeur de la CE</label>
+                        <label for="directeur-ce">Directeur du Centre</label>
                         <input type="text" id="directeur-ce" name="directeur-ce" required>
                     </div>
                     <div class="form-group">
-                        <label for="contact">Contact</label>
-                        <input type="tel" id="contact" name="contact" required>
-                    </div>
-                    <div class="form-group date-range">
-                        <label>Période</label>
-                        <div class="date-inputs">
-                           <input type="date" id="periode-debut" name="periode-debut" required>
-                           <span>au</span>
-                           <input type="date" id="periode-fin" name="periode-fin" required>
-                        </div>
+                        <label for="periode-debut">Période du</label>
+                        <input type="date" id="periode-debut" name="periode-debut" required>
                     </div>
                     <div class="form-group">
-                        <label for="oeuvre">Œuvre organisatrice</label>
-                        <input type="text" id="oeuvre" name="oeuvre" required>
+                        <label for="periode-fin">Au</label>
+                        <input type="date" id="periode-fin" name="periode-fin" required>
                     </div>
+                </div>
+                <div class="form-group">
+                    <label for="oeuvre">Œuvre organisatrice</label>
+                    <input type="text" id="oeuvre" name="oeuvre" required>
                 </div>
             </section>
 
@@ -82,7 +95,7 @@
                         <div>Total</div>
                     </div>
                     <div class="table-row">
-                        <div data-label="Catégorie">Bénéficiaires (Colons)</div>
+                        <div data-label="Catégorie">Bénéficiaires</div>
                         <div data-label="Masculin"><input type="number" class="male-input" name="ben-m" min="0" placeholder="0" required></div>
                         <div data-label="Féminin"><input type="number" class="female-input" name="ben-f" min="0" placeholder="0" required></div>
                         <div data-label="Total"><input type="number" class="row-total" readonly></div>
