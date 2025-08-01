@@ -1,0 +1,373 @@
+/* --- RESET & GLOBAL STYLES --- */
+:root {
+    --primary-color: #005a9e;
+    --light-primary-color: #e6f0f7;
+    --secondary-color: #4a5568;
+    --border-color: #d1d5db;
+    --background-color: #f8f9fa;
+    --white-color: #ffffff;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--white-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* --- HEADER --- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1em;
+    color: #6b7280;
+}
+
+/* --- FORM & SECTIONS --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+section h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--light-primary-color);
+}
+
+/* --- FORM ELEMENTS --- */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--light-primary-color);
+}
+
+.form-group input[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* --- LAYOUT GRIDS --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.date-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-inputs span {
+    font-weight: 500;
+}
+
+/* --- RESPONSIVE TABLES --- */
+.responsive-table {
+    width: 100%;
+}
+
+.responsive-table .table-header,
+.responsive-table .table-row,
+.responsive-table .table-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.responsive-table .table-header {
+    font-weight: 600;
+    color: var(--primary-color);
+    border-bottom-width: 2px;
+}
+
+.responsive-table .table-footer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    font-weight: 600;
+    background-color: var(--light-primary-color);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    padding: 0.75rem;
+    margin-top: -1px; /* Pour coller au dernier élément */
+    align-items: center;
+}
+
+.responsive-table .table-footer.final-total {
+    display: flex; /* Utiliser flexbox pour un meilleur contrôle */
+    justify-content: space-between; /* Aligne les éléments aux extrémités */
+    align-items: center; /* Centre verticalement */
+    padding: 0.75rem 1rem; /* Ajuster le padding */
+}
+
+.responsive-table .table-footer.final-total div:last-child {
+    text-align: right; /* Aligne le texte du libellé à droite */
+}
+
+.responsive-table input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.responsive-table input:read-only {
+    background-color: #e9ecef;
+    font-weight: 700;
+    border: none;
+}
+
+/* --- AGE GRID --- */
+.age-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.age-card {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+.age-card .age-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.age-card .age-inputs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.age-card .age-inputs div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.age-card label {
+    font-size: 0.8em;
+}
+
+.age-card input {
+    width: 50px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+/* --- STAFF GRID --- */
+.staff-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.staff-card {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.staff-card .staff-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.staff-card .staff-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.staff-card .staff-inputs div {
+    flex: 1;
+    text-align: center;
+}
+
+.staff-card label {
+    font-size: 0.8em;
+    display: block;
+}
+
+.staff-card input {
+    width: 100%;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+/* --- SUBMIT BUTTON --- */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background-color: #004a80;
+}
+
+.submit-btn:active {
+    transform: scale(0.99);
+}
+
+.submit-btn:disabled {
+    background-color: #a0aec0;
+    cursor: not-allowed;
+}
+
+/* --- MODAL --- */
+.modal {
+    position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center;
+}
+.modal-content { 
+    background-color: var(--white-color); padding: 30px; border-radius: 8px; 
+    width: 90%; max-width: 450px; text-align: center; position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.close-btn { 
+    position: absolute; top: 10px; right: 15px; font-size: 28px; 
+    font-weight: bold; cursor: pointer; color: #aaa;
+}
+.close-btn:hover { color: #333; }
+#feedback-message.success { color: var(--success-color); }
+#feedback-message.error { color: var(--danger-color); }
+
+/* --- RESPONSIVENESS (Mobile-First) --- */
+
+/* Tablet */
+@media (min-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+    .container {
+        padding: 40px;
+        margin: 40px auto;
+    }
+    header h1 { font-size: 2em; }
+}
+
+/* Responsive table adjustments for mobile */
+@media (max-width: 600px) {
+    .responsive-table .table-header {
+        display: none; /* Hide header on mobile */
+    }
+    .responsive-table .table-row, .responsive-table .table-footer {
+        grid-template-columns: 1fr 1fr; /* Two columns for inputs */
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    .responsive-table .table-row > div:first-child {
+        grid-column: 1 / -1; /* Label takes full width */
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+    .responsive-table .table-row > div:not(:first-child)::before {
+        content: attr(data-label);
+        font-weight: 500;
+        margin-bottom: 4px;
+        text-align: left;
+    }
+    .responsive-table .table-row > div {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .responsive-table .table-footer.final-total {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border: none;
+        padding: 0.75rem 1rem;
+        background-color: var(--light-primary-color);
+    }
+
+    .responsive-table .table-footer.final-total > div::before {
+        content: "" !important; /* Annule le pseudo-élément pour le total final */
+    }
+    .responsive-table .table-footer input {
+        width: 80px;
+    }
+}
+

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Statistique - Colonies de Vacances</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fiche de Statistique des Collectivités Éducatives</h1>
+            <p>Veuillez remplir les informations ci-dessous avec le plus grand soin.</p>
+        </header>
+        <form id="statForm">
+            <section id="general-info">
+                <h2>1. Informations Générales</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pays">Pays</label>
+                        <input type="text" id="pays" name="pays" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Région</label>
+                        <input type="text" id="region" name="region" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departement">Département</label>
+                        <input type="text" id="departement" name="departement" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type-ce">Type de collectivité éducative</label>
+                        <input type="text" id="type-ce" name="type-ce" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="nom-site">Nom du site</label>
+                        <input type="text" id="nom-site" name="nom-site" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="directeur-ce">Directeur de la CE</label>
+                        <input type="text" id="directeur-ce" name="directeur-ce" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Contact</label>
+                        <input type="tel" id="contact" name="contact" required>
+                    </div>
+                    <div class="form-group date-range">
+                        <label>Période</label>
+                        <div class="date-inputs">
+                           <input type="date" id="periode-debut" name="periode-debut" required>
+                           <span>au</span>
+                           <input type="date" id="periode-fin" name="periode-fin" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="oeuvre">Œuvre organisatrice</label>
+                        <input type="text" id="oeuvre" name="oeuvre" required>
+                    </div>
+                </div>
+            </section>
+
+            <section id="participants">
+                <h2>2. Participants</h2>
+                <div class="responsive-table" data-row-type="participant">
+                    <div class="table-header">
+                        <div>Catégorie</div>
+                        <div>Masculin</div>
+                        <div>Féminin</div>
+                        <div>Total</div>
+                    </div>
+                    <div class="table-row">
+                        <div data-label="Catégorie">Bénéficiaires (Colons)</div>
+                        <div data-label="Masculin"><input type="number" class="male-input" name="ben-m" min="0" placeholder="0" required></div>
+                        <div data-label="Féminin"><input type="number" class="female-input" name="ben-f" min="0" placeholder="0" required></div>
+                        <div data-label="Total"><input type="number" class="row-total" readonly></div>
+                    </div>
+                    <div class="table-row">
+                        <div data-label="Catégorie">Personnel pédagogique</div>
+                        <div data-label="Masculin"><input type="number" class="male-input" name="pedago-m" min="0" placeholder="0" required></div>
+                        <div data-label="Féminin"><input type="number" class="female-input" name="pedago-f" min="0" placeholder="0" required></div>
+                        <div data-label="Total"><input type="number" class="row-total" readonly></div>
+                    </div>
+                    <div class="table-row">
+                        <div data-label="Catégorie">Personnel technique</div>
+                        <div data-label="Masculin"><input type="number" class="male-input" name="tech-m" min="0" placeholder="0" required></div>
+                        <div data-label="Féminin"><input type="number" class="female-input" name="tech-f" min="0" placeholder="0" required></div>
+                        <div data-label="Total"><input type="number" class="row-total" readonly></div>
+                    </div>
+                    <div class="table-footer final-total">
+                        <div>Total Général</div>
+                        <div><input type="number" id="grand-total" readonly></div>
+                    </div>
+                </div>
+                <div class="form-group full-width observation-group">
+                    <label for="observation">Observation</label>
+                    <textarea id="observation" name="observation" rows="3" placeholder="Ex: Difficultés rencontrées, suggestions, points marquants de la colonie, etc."></textarea>
+                </div>
+            </section>
+
+            <section id="age-repartition">
+                <h2>3. Répartition des enfants par âge (6 à 14 ans)</h2>
+                <div class="age-grid-container">
+                    <!-- Grille d'âge générée par JS -->
+                </div>
+                 <div class="responsive-table age-totals">
+                    <div class="table-footer final-total">
+                        <div>Total Général</div>
+                        <div><input type="number" id="age-total-general" readonly></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pedagogical-staff">
+                <h2>4. Personnel Pédagogique</h2>
+                <div class="staff-grid-container" data-staff-type="pedagogical">
+                    <!-- Grille générée par JS -->
+                </div>
+                <div class="responsive-table staff-totals">
+                    <div class="table-footer final-total">
+                        <div>Total Général</div>
+                        <div><input type="number" id="pedagogical-total-general" readonly></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="technical-staff">
+                <h2>5. Personnel Technique</h2>
+                <div class="staff-grid-container" data-staff-type="technical">
+                     <!-- Grille générée par JS -->
+                </div>
+                 <div class="responsive-table staff-totals">
+                    <div class="table-footer final-total">
+                        <div>Total Général</div>
+                        <div><input type="number" id="technical-total-general" readonly></div>
+                    </div>
+                </div>
+            </section>
+
+            <button type="submit" class="submit-btn">Soumettre la fiche</button>
+        </form>
+    </div>
+
+    <div id="feedback-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <p id="feedback-message"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
